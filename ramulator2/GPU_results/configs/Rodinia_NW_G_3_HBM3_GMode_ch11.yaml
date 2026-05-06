@@ -1,0 +1,27 @@
+Frontend:
+  impl: ReadWriteTrace
+  path: /home/ruizhi/Desktop/GPU_Traces/ramulator2_traces/Rodinia_NW/Rodinia_NW_G_3/Rodinia_NW_G_3_ch11.trace
+  clock_ratio: 2
+
+MemorySystem:
+  impl: GenericDRAM
+  clock_ratio: 1
+  
+  AddrMapper:
+    impl: RoBaRaCoCh
+  
+  DRAM:
+    impl: HBM3
+    org:
+      preset: HBM3_8Gb
+    timing:
+      preset: HBM3_GMode
+  
+  Controller:
+    impl: Generic
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy

@@ -1,0 +1,27 @@
+Frontend:
+  impl: ReadWriteTrace
+  path: /home/ruizhi/Desktop/GPU_Traces/ramulator2_traces/GNN_Traces_GCN_dram/GNN_Traces_GCN_dram_ch21.trace
+  clock_ratio: 2
+
+MemorySystem:
+  impl: GenericDRAM
+  clock_ratio: 1
+  
+  AddrMapper:
+    impl: RoBaRaCoCh
+  
+  DRAM:
+    impl: HBM3
+    org:
+      preset: HBM3_8Gb
+    timing:
+      preset: HBM3_Base
+  
+  Controller:
+    impl: Generic
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy

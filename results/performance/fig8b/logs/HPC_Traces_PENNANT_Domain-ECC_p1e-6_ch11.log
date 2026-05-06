@@ -1,0 +1,78 @@
+[Ramulator::ReadWriteTrace] [info] Loading trace /home/ruizhi/Desktop/HBM-CASO Artifact/results/performance/fig8b/ec_traces/HPC_Traces_PENNANT_Domain-ECC_p1e-6/HPC_Traces_PENNANT_ch11.trace
+[Ramulator::ReadWriteTrace] [info] Successfully parsed 240032 trace entries
+[Ramulator::ReadWriteTrace] [info] Target cycle range: first=92, last=106167 (memory cycles)
+[Ramulator::ReadWriteTrace] [info] Loaded 240032 entries, clock_ratio=2
+[Ramulator::ReadWriteTrace] [info] Total CPU cycles in trace: 212334
+[Ramulator::ReadWriteTrace] [info] Total instructions: 240032
+[Ramulator::ReadWriteTrace] [info] Expected trace IPC: 1.1304
+[Ramulator::ReadWriteTrace] [info] === Trace Statistics ===
+[Ramulator::ReadWriteTrace] [info] Instruction delta: min=0, max=583, median=0, avg=0.885, p90=2, p99=11
+[Ramulator::ReadWriteTrace] [info] Read ratio: 0.65 (155461 reqs), Write ratio: 0.35 (84571 reqs)
+[Ramulator::ReadWriteTrace] [info] MPKI (Misses Per Kilo Instructions): 1000.00
+[Ramulator::ReadWriteTrace] [info] === Trace Execution Summary ===
+[Ramulator::ReadWriteTrace] [info] Requests: R=155461 sent, 2063058 cycles waiting; W=84571 sent, 15741 cycles waiting
+[Ramulator::ReadWriteTrace] [info] === Performance Metrics ===
+[Ramulator::ReadWriteTrace] [info] Expected CPU cycles (from trace): 212334
+[Ramulator::ReadWriteTrace] [info] Actual CPU cycles (simulated): 4158230
+[Ramulator::ReadWriteTrace] [info] Memory cycles: 2079115
+[Ramulator::ReadWriteTrace] [info] Clock ratio: 2
+[Ramulator::ReadWriteTrace] [info] Total instructions: 240032
+[Ramulator::ReadWriteTrace] [info] Expected IPC (trace): 1.1304
+[Ramulator::ReadWriteTrace] [info] Actual IPC (simulated): 0.0577
+[Ramulator::ReadWriteTrace] [info] Actual CPI (simulated): 17.3236
+[Ramulator::ReadWriteTrace] [info] Slowdown factor: 19.58x
+[Ramulator::ReadWriteTrace] [info] Throughput: read=0.0748 req/cycle, write=0.0407 req/cycle, total=0.1154 req/cycle
+[Ramulator::ReadWriteTrace] [info] Max requests in a single cycle: 28
+[Ramulator::ReadWriteTrace] [info] Total channel requests: 240032
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 84571
+  total_num_read_requests: 155461
+  memory_system_cycles: 2079114
+  DRAM:
+    impl: HBM3
+  AddrMapper:
+    impl: RoBaRaCoCh
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    bandwidth_GBps: 14.7749701
+    priority_queue_len_avg: 0
+    requests_served: 239991
+    write_queue_len_avg: 16.1525955
+    queue_len_avg: 50.9417191
+    write_queue_len: 33583088
+    read_queue_len: 72330552
+    num_write_reqs: 84571
+    priority_queue_len: 0
+    row_hits: 34865
+    write_row_misses: 19323
+    avg_read_latency_ns: 250.599655
+    row_misses: 63118
+    read_reqs_completed: 155427
+    row_conflicts: 141812
+    read_row_hits: 10629
+    read_latency: 77899908
+    read_row_hits_core_0: 0
+    read_row_conflicts: 100806
+    read_queue_len_avg: 34.7891235
+    write_row_conflicts: 41006
+    write_row_hits: 24236
+    queue_len: 105913640
+    read_row_misses_core_0: 0
+    read_row_misses: 43795
+    read_row_conflicts_core_0: 0
+    num_other_reqs: 0
+    num_read_reqs: 155461
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+

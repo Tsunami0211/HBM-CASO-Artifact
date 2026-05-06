@@ -1,0 +1,37 @@
+
+
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{5pt}
+\caption{Coverage Comparison of ECC Schemes}
+\label{tab:combined-error-comparison}
+\begin{tabular}{l*{2}{cc}*{2}{cc}*{4}{>{\columncolor[gray]{0.92}}c>{\columncolor[gray]{0.92}}c}}
+\hline
+& \multicolumn{2}{c}{\textbf{Baseline(8b)}} & \multicolumn{2}{c}{\textbf{Baseline(16b)}} & \multicolumn{2}{>{\columncolor{white}}c}{\textbf{R-mode}} & \multicolumn{2}{>{\columncolor{white}}c}{\textbf{G-mode}} & \multicolumn{2}{>{\columncolor[gray]{0.92}}c}{\textbf{DUO}} & \multicolumn{2}{>{\columncolor[gray]{0.92}}c}{\textbf{Config-ECC}} & \multicolumn{2}{>{\columncolor[gray]{0.92}}c}{\textbf{COMET}} & \multicolumn{2}{>{\columncolor[gray]{0.92}}c}{\textbf{Domain-ECC}} \\
+\textbf{Error Type} & DCE & DUE & DCE & DUE & \multicolumn{1}{>{\columncolor{white}}c}{DCE} & \multicolumn{1}{>{\columncolor{white}}c}{DUE} & \multicolumn{1}{>{\columncolor{white}}c}{DCE} & \multicolumn{1}{>{\columncolor{white}}c}{DUE} & DCE & DUE & DCE & DUE & DCE & DUE & DCE & DUE \\
+\hline
+\multicolumn{17}{l}{\textbf{Simple Fault Scenarios}} \\
+\hline
+1SBF & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000& 100.0 & 0.000 \\
+1BBF & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 3.839 & 80.66 & 100.0 & 0.000 \\
+1WBF & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 0.850 & 99.15 & 4e-02 & 78.89 & 99.99 & 0.000 \\
+2SBF & 76.27 & 23.73 & 57.54 & 42.46 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 1.326 & 98.67 & 100.0 & 0.000 & 100.0 & 0.000 \\
+2BBF & 75.99 & 24.00 & 56.78 & 43.22 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 0.000 & 100.0 & 0.119 & 72.49 & 99.99 & 0.000 \\
+
+\hline
+\multicolumn{17}{l}{\textbf{Complicated Fault Scenarios}} \\
+\hline
+2WBF & 0.000 & 100.0 & 50.40 & 49.60 & 50.54 & 49.46 & 100.0 & 0.000 & 100.0 & 0.000 & 0.000 & 100.0 & 0.000 & 64.73 & 99.99 & 0.000 \\
+3SBF & 40.28 & 59.71 & 11.45 & 88.55 & 76.79 & 23.21 & 100.0 & 0.000 & 100.0 & 0.000 & 1e-02 & 99.99 & 100.0 & 0.000 & 100.0 & 0.000 \\
+1SBF+2BBF & 39.01 & 60.97 & 8.495 & 91.50 & 75.98 & 24.02 & 100.0 & 0.000 & 100.0 & 0.000 & 0.000 & 100.0 & 9e-02 & 71.67 & 99.99 & 0.000 \\
+4SBF & 12.18 & 87.82 & 1.617 & 98.38 & 41.01 & 58.99 & 98.88 & 1.120 & 100.0 & 0.000 & 0.000 & 100.0 & 28.08 & 71.74 & 99.99 & 0.000 \\
+3SBF+1WBF & 0.477 & 99.51 & 0.214 & 99.78 & 0.920 & 99.08 & 3.545 & 96.46 & 5.013 & 94.99 & 0.000 & 100.0 & 9e-03 & 78.60 & 99.99 & 0.000 \\
+1SAF & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 100.0 & 0.000 & 25.05 & 0.000 & 99.99 \\
+\hline
+\multicolumn{17}{l}{\small SDC(\%) = 100\% $-$ DCE(\%) $-$ DUE(\%)} \\
+\hline
+\end{tabular}
+\vspace{-0.1in}
+\end{table*}

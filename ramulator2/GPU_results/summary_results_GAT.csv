@@ -1,0 +1,4 @@
+Workload,Config,Avg_Memory_Cycles,Avg_Read_Latency_ns,Total_Bandwidth_GBps,Avg_Queue_Len,Avg_Row_Hit_Ratio_%,Avg_Read_Ratio_%,Avg_Write_Ratio_%
+GNN_Traces_GAT_Cora,HBM3_Base,2769505.37,192.91,310.4593261,50.59,44.12,60.56,38.43
+GNN_Traces_GAT_Cora,HBM3_RMode,2772064.81,193.60,310.1801074,50.71,44.06,60.56,38.43
+GNN_Traces_GAT_Cora,HBM3_GMode,2773131.06,194.31,310.0646020,50.83,44.06,60.56,38.43

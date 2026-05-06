@@ -1,0 +1,32 @@
+Frontend:
+  impl: ReadWriteTrace
+  path: /home/ruizhi/Desktop/MEM_INTENSIVE_SPEC_GAP/lbm.txt
+  clock_ratio: 4
+
+MemorySystem:
+  impl: GenericDRAM
+  clock_ratio: 1
+  
+  AddrMapper:
+    impl: RoBaRaCoCh
+  
+  DRAM:
+    impl: DDR5
+    org:
+      preset: DDR5_16Gb_x4
+    timing:
+      preset: DDR5_Brace
+      nRRDL: 8
+      nFAW: 32
+    RFM:
+      BRC: 2
+  
+  Controller:
+    impl: Generic
+    Scheduler:
+      impl: FRFCFS
+      cap: 128
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy

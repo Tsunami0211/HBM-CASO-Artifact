@@ -1,0 +1,3 @@
+Config,Memory_Cycles,Avg_Read_Latency_ns,Bandwidth_GBps
+DDR5_Base,586746,164.894958,8.33056068
+DDR5_Brace,584220,162.499283,8.36671162

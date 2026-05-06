@@ -1,0 +1,80 @@
+[Ramulator::ReadWriteTrace] [info] Loading trace /home/ruizhi/Desktop/MEM_INTENSIVE_SPEC_GAP/omnetpp.txt
+[Ramulator::ReadWriteTrace] [info] Successfully parsed 1000000 trace entries
+[Ramulator::ReadWriteTrace] [info] Target cycle range: first=0, last=17847396 (memory cycles)
+[Ramulator::ReadWriteTrace] [info] Loaded 1000000 entries, clock_ratio=4
+[Ramulator::ReadWriteTrace] [info] Total CPU cycles in trace: 71389585
+[Ramulator::ReadWriteTrace] [info] Total instructions: 1000000
+[Ramulator::ReadWriteTrace] [info] Expected trace IPC: 0.0140
+[Ramulator::ReadWriteTrace] [info] === Trace Statistics ===
+[Ramulator::ReadWriteTrace] [info] Instruction delta: min=0, max=23412, median=10, avg=71.390, p90=137, p99=1224
+[Ramulator::ReadWriteTrace] [info] Read ratio: 0.68 (680251 reqs), Write ratio: 0.32 (319749 reqs)
+[Ramulator::ReadWriteTrace] [info] MPKI (Misses Per Kilo Instructions): 1000.00
+[Ramulator::ReadWriteTrace] [info] === Trace Execution Summary ===
+[Ramulator::ReadWriteTrace] [info] Requests: R=680251 sent, 3701502 cycles waiting; W=319749 sent, 16865 cycles waiting
+[Ramulator::ReadWriteTrace] [info] === Performance Metrics ===
+[Ramulator::ReadWriteTrace] [info] Expected CPU cycles (from trace): 71389585
+[Ramulator::ReadWriteTrace] [info] Actual CPU cycles (simulated): 71417104
+[Ramulator::ReadWriteTrace] [info] Memory cycles: 17854276
+[Ramulator::ReadWriteTrace] [info] Clock ratio: 4
+[Ramulator::ReadWriteTrace] [info] Total instructions: 1000000
+[Ramulator::ReadWriteTrace] [info] Expected IPC (trace): 0.0140
+[Ramulator::ReadWriteTrace] [info] Actual IPC (simulated): 0.0140
+[Ramulator::ReadWriteTrace] [info] Actual CPI (simulated): 71.4171
+[Ramulator::ReadWriteTrace] [info] Slowdown factor: 1.00x
+[Ramulator::ReadWriteTrace] [info] Throughput: read=0.0381 req/cycle, write=0.0179 req/cycle, total=0.0560 req/cycle
+[Ramulator::ReadWriteTrace] [info] Max requests in a single cycle: 8
+[Ramulator::ReadWriteTrace] [info] Total channel requests: 1000000
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 319749
+  total_num_read_requests: 680251
+  memory_system_cycles: 17854275
+
+  DRAM:
+    impl: DDR5
+    total_rfm_cycles_rank0: 0
+  AddrMapper:
+    impl: RoBaRaCoCh
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    bandwidth_GBps: 8.61620808
+    priority_queue_len_avg: 0.00635606842
+    requests_served: 999935
+    write_queue_len_avg: 7.13131237
+    queue_len_avg: 18.4703846
+    write_queue_len: 127324420
+    read_queue_len: 202337459
+    num_write_reqs: 319749
+    priority_queue_len: 113483
+    row_hits: 596432
+    write_row_misses: 26145
+    avg_read_latency_ns: 129.907333
+    row_misses: 121323
+    read_reqs_completed: 680212
+    row_conflicts: 282188
+    read_row_hits: 362730
+    read_latency: 212414735
+    read_row_hits_core_0: 0
+    read_row_conflicts: 222311
+    read_queue_len_avg: 11.3327169
+    write_row_conflicts: 59877
+    write_row_hits: 233702
+    queue_len: 329775362
+    read_row_misses_core_0: 0
+    read_row_misses: 95178
+    read_row_conflicts_core_0: 0
+    num_other_reqs: 0
+    num_read_reqs: 680251
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+

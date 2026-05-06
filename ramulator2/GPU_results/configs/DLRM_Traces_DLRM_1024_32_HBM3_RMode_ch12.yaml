@@ -1,0 +1,27 @@
+Frontend:
+  impl: ReadWriteTrace
+  path: /home/ruizhi/Desktop/GPU_Traces/ramulator2_traces/DLRM_Traces_DLRM_1024_32/DLRM_Traces_DLRM_1024_32_ch12.trace
+  clock_ratio: 2
+
+MemorySystem:
+  impl: GenericDRAM
+  clock_ratio: 1
+  
+  AddrMapper:
+    impl: RoBaRaCoCh
+  
+  DRAM:
+    impl: HBM3
+    org:
+      preset: HBM3_8Gb
+    timing:
+      preset: HBM3_RMode
+  
+  Controller:
+    impl: Generic
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy

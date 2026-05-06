@@ -1,0 +1,11 @@
+[Ramulator::ReadWriteTrace] [info] Loading trace /home/ruizhi/Desktop/HBM-CASO Artifact/GPU_Traces/gmode_l2filtered_traces/GNN_Traces_GAT_Cora/GNN_Traces_GAT_Cora_ch4.trace
+[Ramulator::ReadWriteTrace] [info] Successfully parsed 224376 trace entries
+[Ramulator::ReadWriteTrace] [info] Target cycle range: first=45, last=1310762 (memory cycles)
+[Ramulator::ReadWriteTrace] [info] Loaded 224376 entries, clock_ratio=4
+[Ramulator::ReadWriteTrace] [info] Total CPU cycles in trace: 5243050
+[Ramulator::ReadWriteTrace] [info] Total instructions: 224376
+[Ramulator::ReadWriteTrace] [info] Expected trace IPC: 0.0428
+[Ramulator::ReadWriteTrace] [info] === Trace Statistics ===
+[Ramulator::ReadWriteTrace] [info] Instruction delta: min=0, max=90215, median=0, avg=23.367, p90=4, p99=143
+[Ramulator::ReadWriteTrace] [info] Read ratio: 0.63 (141957 reqs), Write ratio: 0.37 (82419 reqs)
+[Ramulator::ReadWriteTrace] [info] MPKI (Misses Per Kilo Instructions): 1000.00

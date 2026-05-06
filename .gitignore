@@ -1,0 +1,27 @@
+# Trace data (stored separately, too large for GitHub)
+traces/
+
+# Build artifacts
+*/build/
+*/*/build/
+*/*/*/build/
+*.so
+*.o
+*.a
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/

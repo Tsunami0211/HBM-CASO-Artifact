@@ -1,0 +1,97 @@
+[Ramulator::CachedReadWriteTrace] [info] Loading trace /home/ruizhi/Desktop/HBM-CASO Artifact/GPU_Traces/ramulator2_traces/HPC_Traces_LAMMPS_LJ/HPC_Traces_LAMMPS_LJ_ch0.trace
+[Ramulator::CachedReadWriteTrace] [info] Successfully parsed 251124 trace entries
+[Ramulator::CachedReadWriteTrace] [info] Target cycle range: first=55, last=18406 (memory cycles)
+[Ramulator::CachedReadWriteTrace] [info] Loaded 251124 entries, clock_ratio=2
+[Ramulator::CachedReadWriteTrace] [info] Total CPU cycles in trace: 36813
+[Ramulator::CachedReadWriteTrace] [info] Total instructions: 251124
+[Ramulator::CachedReadWriteTrace] [info] Expected trace IPC: 6.8216
+[Ramulator::CachedReadWriteTrace] [info] === HBM Cache Configuration ===
+[Ramulator::CachedReadWriteTrace] [info] Cache enabled: true
+[Ramulator::CachedReadWriteTrace] [info] Cache capacity: 1024 MB (1048576 sets x 8-way)
+[Ramulator::CachedReadWriteTrace] [info] Cache line size: 128 B (shift=7)
+[Ramulator::CachedReadWriteTrace] [info] Sectors per line: 4 (sector size=32 B)
+[Ramulator::CachedReadWriteTrace] [info] Tag penalty: 30 cycles
+[Ramulator::CachedReadWriteTrace] [info] CXL miss penalty: 400 cycles
+[Ramulator::CachedReadWriteTrace] [info] Miss needs HBM access: true
+[Ramulator::CachedReadWriteTrace] [info] Cache warmup: false
+[Ramulator::CachedReadWriteTrace] [info] === Trace Statistics ===
+[Ramulator::CachedReadWriteTrace] [info] Instruction delta: min=0, max=111, median=0, avg=0.147, p90=1, p99=1
+[Ramulator::CachedReadWriteTrace] [info] Read ratio: 0.53 (133624 reqs), Write ratio: 0.47 (117500 reqs)
+[Ramulator::CachedReadWriteTrace] [info] MPKI (Misses Per Kilo Instructions): 1000.00
+[Ramulator::CachedReadWriteTrace] [info] === Trace Execution Summary ===
+[Ramulator::CachedReadWriteTrace] [info] Requests: R=133624 sent, 1028055 cycles waiting; W=117500 sent, 76750 cycles waiting
+[Ramulator::CachedReadWriteTrace] [info] === Performance Metrics ===
+[Ramulator::CachedReadWriteTrace] [info] Expected CPU cycles (from trace): 36813
+[Ramulator::CachedReadWriteTrace] [info] Actual CPU cycles (simulated): 2209800
+[Ramulator::CachedReadWriteTrace] [info] Memory cycles: 1104900
+[Ramulator::CachedReadWriteTrace] [info] Clock ratio: 2
+[Ramulator::CachedReadWriteTrace] [info] Total instructions: 251124
+[Ramulator::CachedReadWriteTrace] [info] Expected IPC (trace): 6.8216
+[Ramulator::CachedReadWriteTrace] [info] Actual IPC (simulated): 0.1136
+[Ramulator::CachedReadWriteTrace] [info] Actual CPI (simulated): 8.7996
+[Ramulator::CachedReadWriteTrace] [info] Slowdown factor: 60.03x
+[Ramulator::CachedReadWriteTrace] [info] Throughput: read=0.1209 req/cycle, write=0.1063 req/cycle, total=0.2273 req/cycle
+[Ramulator::CachedReadWriteTrace] [info] Max requests in a single cycle: 34
+[Ramulator::CachedReadWriteTrace] [info] Total channel requests: 251124
+[Ramulator::CachedReadWriteTrace] [info] === HBM Cache Statistics ===
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Total Requests: 251124
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Hit Count: 239185  Hit Rate: 95.2%
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Miss Count: 11939  Miss Rate: 4.8%
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Sector Hit Rate: 95.1%
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Avg HBM Latency (from Ramulator): 239.0 cycles
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Total Tag Penalty: 7533720 cycles
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Total CXL Miss Penalty: 4775600 cycles
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Effective Avg Memory Latency: 288.0 cycles
+[Ramulator::CachedReadWriteTrace] [info] [HBM Cache] Warmup: disabled
+MemorySystem:
+  impl: GenericDRAM
+  total_num_other_requests: 0
+  total_num_write_requests: 117500
+  total_num_read_requests: 133624
+  memory_system_cycles: 1104899
+  DRAM:
+    impl: HBM3
+  AddrMapper:
+    impl: RoBaRaCoCh
+
+
+  Controller:
+    impl: Generic
+    id: Channel 0
+    bandwidth_GBps: 14.5421295
+    priority_queue_len_avg: 0
+    requests_served: 251056
+    write_queue_len_avg: 16.641386
+    queue_len_avg: 50.9812508
+    write_queue_len: 18387050
+    read_queue_len: 37942082
+    num_write_reqs: 117500
+    priority_queue_len: 0
+    row_hits: 22572
+    write_row_misses: 29100
+    avg_read_latency_ns: 239.023666
+    row_misses: 54401
+    read_reqs_completed: 133591
+    row_conflicts: 173819
+    read_row_hits: 7419
+    read_latency: 31931410
+    read_row_hits_core_0: 0
+    read_row_conflicts: 100601
+    read_queue_len_avg: 34.3398628
+    write_row_conflicts: 73218
+    write_row_hits: 15153
+    queue_len: 56329132
+    read_row_misses_core_0: 0
+    read_row_misses: 25301
+    read_row_conflicts_core_0: 0
+    num_other_reqs: 0
+    num_read_reqs: 133624
+    Scheduler:
+      impl: FRFCFS
+    RefreshManager:
+      impl: AllBank
+    RowPolicy:
+      impl: OpenRowPolicy
+
+
+

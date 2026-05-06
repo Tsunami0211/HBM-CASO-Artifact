@@ -1,0 +1,154 @@
+ECC Scheme Implementation Summary
+==================================
+
+Scheme 1: Baseline (ecc_mode=none)
+-----------------------------------
+
+No code changes. Uses the original HBM2 parameters as-is. The config file
+configs/HBM3_baseline.ini simply sets ecc_mode=none in [system], which is
+the default path through all code.
+
+
+Scheme 2: DUO (ecc_mode=duo)
+------------------------------
+
+Modeling idea: DUO uses BL=5 (extended burst) to carry inline ECC alongside
+data. This increases bus occupancy and adds encoding/decoding latency.
+
+Changes:
+
+1. src/configuration.cc:InitDRAMParams() (line ~138)
+   After the normal burst_cycle calculation, override burst_cycle = 3
+   (ceiling of BL=5 / 2). This directly increases:
+   - read_energy and write_energy in InitPowerParams(), since both are
+     computed as VDD * (IDD4x - IDD3N) * burst_cycle * devices. Going from
+     burst_cycle=2 to 3 gives a 1.5x multiplier on read/write dynamic energy.
+
+2. src/configuration.cc:InitTimingParams() (line ~345)
+   After computing read_delay = RL + burst_cycle and write_delay = WL +
+   burst_cycle, add:
+   - read_delay += 2  (ECC decode latency)
+   - write_delay += 8 (ECC encode latency)
+
+Config file: configs/HBM3_DUO.ini -- sets ecc_mode=duo. All other parameters
+identical to baseline.
+
+
+Scheme 3: Config-ECC (ecc_mode=config_ecc)
+--------------------------------------------
+
+Modeling idea: ECC metadata stored in a separate configurable region. Every
+write requires a read-modify-write (RMW) to update the ECC. Small additional
+timing overhead for ECC check on read/write.
+
+Changes:
+
+1. src/configuration.cc:InitTimingParams() (line ~348)
+   Add:
+   - read_delay += 1  (ECC verification overhead)
+   - write_delay += 1 (ECC computation overhead)
+
+2. src/controller.cc:IssueCommand() (line ~305)
+   When a WRITE command is issued and config_.IsECCRMW() is true:
+   - Write latency is computed as clk_ - added_cycle + read_delay +
+     write_delay (instead of just + write_delay), modeling the
+     read-before-write penalty.
+   - simple_stats_.Increment("num_read_cmds") adds one extra read command
+     count per write, so the energy model accounts for the RMW read's power
+     consumption.
+
+Config file: configs/HBM3_config_ecc.ini -- sets ecc_mode=config_ecc.
+
+
+Scheme 4: Domain-ECC (ecc_mode=domain_ecc)
+--------------------------------------------
+
+Modeling idea: Similar to Config-ECC (RMW required for writes), but ECC
+check/compute is handled within the DRAM domain with no extra timing
+overhead on the bus.
+
+Changes:
+
+1. src/controller.cc:IssueCommand() (line ~305)
+   Same RMW logic as Config-ECC: write latency includes read_delay, and an
+   extra num_read_cmds is counted per write. (Triggered by
+   config_.IsECCRMW() which returns true for both CONFIG_ECC and DOMAIN_ECC.)
+
+2. No timing adjustment in InitTimingParams() -- unlike Config-ECC,
+   Domain-ECC does not add +1 to read_delay or write_delay. The only
+   overhead is the RMW itself.
+
+Config file: configs/HBM3_domain_ecc.ini -- sets ecc_mode=domain_ecc.
+
+
+Scheme 5: R-mode (ecc_mode=rmode)
+-----------------------------------
+
+Modeling idea: Reliability mode with slightly higher read current due to ECC
+circuitry being active during reads.
+
+Changes:
+
+1. No code-level behavioral changes. The ECC overhead is modeled purely
+   through the power parameter.
+
+2. configs/HBM3_rmode.ini -- sets IDD4R=391 (vs baseline 390) in [power]
+   section, and ecc_mode=rmode in [system]. This increases
+   read_energy = VDD * (IDD4R - IDD3N) * burst_cycle * devices by ~0.3%.
+
+Config file: configs/HBM3_rmode.ini
+
+
+Scheme 6: G-mode (ecc_mode=gmode)
+-----------------------------------
+
+Modeling idea: Enhanced granularity mode with slightly higher read current
+than R-mode.
+
+Changes:
+
+1. No code-level behavioral changes. Same as R-mode, overhead modeled
+   through power parameter only.
+
+2. configs/HBM3_gmode.ini -- sets IDD4R=392 (vs baseline 390) in [power]
+   section, and ecc_mode=gmode in [system]. This increases read_energy
+   by ~0.6%.
+
+Config file: configs/HBM3_gmode.ini
+
+
+Shared Infrastructure (supporting all schemes)
+================================================
+
+File                              What                                          Why
+----                              ----                                          ---
+src/common.h:107-126              Added bool is_ecc_internal to Transaction     Reserved for future use; distinguishes ECC-internal vs user transactions
+src/configuration.h:33-40         Added enum class ECCMode                      Identifies which scheme is active (NONE, DUO, CONFIG_ECC, DOMAIN_ECC, RMODE, GMODE)
+src/configuration.h:137           Added ECCMode ecc_mode member to Config       Stores the parsed mode
+src/configuration.h:161-164       Added bool IsECCRMW() const                   Returns true for CONFIG_ECC and DOMAIN_ECC (the two RMW schemes)
+src/configuration.cc:241-262      Parse ecc_mode string in InitSystemParams()   Reads ecc_mode=xxx from [system] section of .ini file
+
+
+Power Test Results (10 traces, 8 channels aggregated, normalized to Baseline)
+==============================================================================
+
+Trace                       Baseline    DUO     Config-ECC  Domain-ECC  R-mode  G-mode
+-----                       --------    ---     ----------  ----------  ------  ------
+DLRM_1024_32                1.000       1.013   1.007       1.007       1.000   1.000
+DLRM_256_128                1.000       1.065   1.046       1.045       1.000   1.000
+GEMM_Base                   1.000       1.033   1.019       1.019       1.000   1.001
+GEMM_Softmax                1.000       1.012   1.001       1.001       1.000   1.000
+GAT_Cora                    1.000       1.163   1.116       1.116       1.001   1.001
+GCN_Cora                    1.000       1.165   1.124       1.124       1.001   1.001
+LAMMPS_LJ                   1.000       1.156   1.128       1.128       1.000   1.001
+PENNANT                     1.000       1.162   1.130       1.130       1.000   1.001
+NW                          1.000       1.061   1.000       1.000       1.000   1.001
+StreamCluster               1.000       1.162   1.000       1.000       1.001   1.002
+
+Average across traces:
+  Baseline     : Power 1.000x, Read Latency 1.000x
+  DUO          : Power 1.099x (+9.9%),  Read Latency 1.255x (+25.5%)
+  Config-ECC   : Power 1.057x (+5.7%),  Read Latency 1.021x (+2.1%)
+  Domain-ECC   : Power 1.057x (+5.7%),  Read Latency 1.000x (~0%)
+  R-mode       : Power 1.000x (~0%),    Read Latency 1.000x
+  G-mode       : Power 1.001x (~0%),    Read Latency 1.000x
