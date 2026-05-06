@@ -241,13 +241,8 @@ def classify_gmode(hit, block_errors, region_errors, total_errors, wbf_hit, bbf_
     elif total_errors <= 3:
         return 'DCE'
     elif total_errors == 4:
-        # (a) All 4 in same block
+        # All 4 in same local codeword (block) -> cannot brute-force
         if any(be == 4 for be in block_errors):
-            return 'DUE'
-        # (b) Mixed WBF+SBF faults and all 4 errors in same region:
-        #     correlated WBF pattern creates ambiguous syndrome
-        has_non_wbf = (hit != wbf_hit)
-        if wbf_hit and has_non_wbf and any(re == 4 for re in region_errors):
             return 'DUE'
         return 'DCE'
     else:

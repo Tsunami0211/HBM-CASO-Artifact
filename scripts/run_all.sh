@@ -5,16 +5,14 @@
 # Runs all experiments for the ISCA 2026 artifact evaluation.
 #
 # Experiments:
-#   1. Performance (Ramulator2):  Fig 8a, 8b, 9, 11
-#   2. Power (DRAMSim3):          Fig 12
-#   3. Tag-in-DRAM (Ramulator2):  Fig 10
-#   4. Reliability (Python):      Table III, IV, Fig 7
+#   1. Performance (Ramulator2):  Fig 8a, 8b, 9, 10
+#   2. Power (DRAMSim3):          Fig 11
+#   3. Reliability (Python):      Table III, IV, Fig 7
 #
 # Usage:
 #   ./scripts/run_all.sh           # Run everything
 #   ./scripts/run_all.sh perf      # Performance only
 #   ./scripts/run_all.sh power     # Power only
-#   ./scripts/run_all.sh tag       # Tag-in-DRAM only
 #   ./scripts/run_all.sh rel       # Reliability only
 # ============================================================================
 
@@ -33,7 +31,7 @@ echo "============================================================"
 # --- Performance ---
 if [[ "$MODE" == "all" || "$MODE" == "perf" ]]; then
     echo ""
-    echo ">>> [1/4] Performance Evaluation (Ramulator2)"
+    echo ">>> [1/3] Performance Evaluation (Ramulator2)"
     echo "    Fig 8(a): Basic comparison..."
     bash "$SCRIPT_DIR/performance/run_fig8a_perf_comparison.sh"
 
@@ -43,30 +41,22 @@ if [[ "$MODE" == "all" || "$MODE" == "perf" ]]; then
     echo "    Fig 9: Batch size sweep..."
     bash "$SCRIPT_DIR/performance/run_fig9_batch_size_sweep.sh"
 
-    echo "    Fig 11: Write ratio sweep..."
-    bash "$SCRIPT_DIR/performance/run_fig11_write_ratio_sweep.sh"
+    echo "    Fig 10: Write ratio sweep..."
+    bash "$SCRIPT_DIR/performance/run_fig10_write_ratio_sweep.sh"
 fi
 
 # --- Power ---
 if [[ "$MODE" == "all" || "$MODE" == "power" ]]; then
     echo ""
-    echo ">>> [2/4] Power Evaluation (DRAMSim3)"
-    echo "    Fig 12: Power overhead..."
-    bash "$SCRIPT_DIR/power/run_fig12_power.sh"
-fi
-
-# --- Tag-in-DRAM ---
-if [[ "$MODE" == "all" || "$MODE" == "tag" ]]; then
-    echo ""
-    echo ">>> [3/4] Tag-in-DRAM Evaluation (Ramulator2_Cache)"
-    echo "    Fig 10: Tag management comparison..."
-    bash "$SCRIPT_DIR/tag_in_dram/run_fig10_tag_in_dram.sh"
+    echo ">>> [2/3] Power Evaluation (DRAMSim3)"
+    echo "    Fig 11: Power overhead..."
+    bash "$SCRIPT_DIR/power/run_fig11_power.sh"
 fi
 
 # --- Reliability ---
 if [[ "$MODE" == "all" || "$MODE" == "rel" ]]; then
     echo ""
-    echo ">>> [4/4] Reliability Evaluation (Monte Carlo Simulation)"
+    echo ">>> [3/3] Reliability Evaluation (Monte Carlo Simulation)"
 
     echo "    Table III: Error coverage..."
     python3 "$SCRIPT_DIR/reliability/run_table3_coverage.py" --trials 1000000

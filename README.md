@@ -11,36 +11,33 @@ ISCA 2026 Artifact Evaluation
 ```
 Artifact/
 ├── README.md
-├── scripts/                        # All experiment scripts
-│   ├── run_all.sh                  # Master script (runs everything)
-│   ├── performance/                # Performance experiments (Ramulator2)
+├── run_all.sh                     # One-command reproduction
+├── scripts/                       # All experiment scripts
+│   ├── run_all.sh                 # Master script (runs everything)
+│   ├── performance/               # Performance experiments (Ramulator2)
 │   │   ├── run_fig8a_perf_comparison.sh    # Fig 8(a): ECC scheme comparison
 │   │   ├── run_fig8b_error_rate_sweep.sh   # Fig 8(b): Error rate impact
 │   │   ├── run_fig9_batch_size_sweep.sh    # Fig 9: Batch size impact
-│   │   └── run_fig11_write_ratio_sweep.sh  # Fig 11: RMW write ratio
-│   ├── power/                      # Power experiments (DRAMSim3)
-│   │   └── run_fig12_power.sh              # Fig 12: Power overhead
-│   ├── tag_in_dram/                # Tag-in-DRAM experiments
-│   │   └── run_fig10_tag_in_dram.sh        # Fig 10: Tag management
-│   └── reliability/                # Reliability experiments (Python MC)
-│       ├── galois_field.py         # GF(2^8) arithmetic library
-│       ├── rs_codec.py             # Reed-Solomon encoder/decoder
-│       ├── run_table3_coverage.py          # Table III: Error coverage
-│       ├── run_table4_transmission.py      # Table IV: Transmission errors
-│       └── run_fig7_lifetime.py            # Fig 7: Lifetime reliability
-├── results/                        # Output results (CSV files)
-│   ├── performance/                # fig8a/, fig9/, fig11/
-│   ├── power/
-│   ├── tag_in_dram/
-│   └── reliability/                # table3, table4, fig7 CSVs
-├── plots/                          # Plot generation
-│   ├── plot_all.py                 # Generates all figures from CSVs
-│   └── output/                     # Generated PDF/PNG plots
-├── ramulator2/                     # Modified Ramulator2 (HBM3 timing)
-├── ramulator2_Cache/               # Ramulator2 with tag-in-DRAM cache
-├── DRAMsim3/                       # Modified DRAMSim3 (ECC power model)
-└── GPU_Traces/                     # Memory traces
-    └── Dram_Traces/                # 10 GPU workload traces (.trace)
+│   │   └── run_fig10_write_ratio_sweep.sh  # Fig 10: RMW write ratio
+│   ├── power/                     # Power experiments (DRAMSim3)
+│   │   └── run_fig11_power.sh             # Fig 11: Power overhead
+│   └── reliability/               # Reliability experiments (Python MC)
+│       ├── galois_field.py        # GF(2^8) arithmetic library
+│       ├── rs_codec.py            # Reed-Solomon encoder/decoder
+│       ├── run_table3_coverage.py         # Table III: Error coverage
+│       ├── run_table4_transmission.py     # Table IV: Transmission errors
+│       └── run_fig7_lifetime.py           # Fig 7: Lifetime reliability
+├── results/                       # Output results (CSV files)
+│   ├── performance/               # fig8a/, fig8b/, fig9/, fig10/
+│   ├── power/                     # fig11/
+│   └── reliability/               # table3, table4, fig7 CSVs
+├── plots/                         # Plot generation
+│   ├── plot_all.py                # Generates all figures from CSVs
+│   └── output/                    # Generated PDF/PNG plots
+├── ramulator2/                    # Modified Ramulator2 (HBM3 timing)
+├── DRAMsim3/                      # Modified DRAMSim3 (ECC power model)
+└── GPU_Traces/                    # Memory traces
+    └── Dram_Traces/               # 10 GPU workload traces (.trace)
 ```
 
 ## Prerequisites
@@ -58,33 +55,21 @@ Install Python dependencies:
 pip install numpy matplotlib
 ```
 
-## Building the Simulators
+## One-Command Reproduction
 
 ```bash
-# 1. Ramulator2 (performance simulation)
-cd ramulator2 && mkdir -p build && cd build && cmake .. && make -j$(nproc) && cd ../..
-
-# 2. Ramulator2_Cache (tag-in-DRAM simulation)
-cd ramulator2_Cache && mkdir -p build && cd build && cmake .. && make -j$(nproc) && cd ../..
-
-# 3. DRAMSim3 (power simulation)
-cd DRAMsim3 && mkdir -p build && cd build && cmake .. && make -j$(nproc) && cd ../..
+git clone https://github.com/Tsunami0211/HBM-CASO-Artifact
+cd HBM-CASO-Artifact
+./run_all.sh              # build, simulate, and plot
 ```
 
-## Running Experiments
-
-### Run All Experiments
-```bash
-./scripts/run_all.sh
-```
-This runs all four experiment categories sequentially, then generates plots.
+The master script automatically builds both simulators, runs all experiments, and generates plots.
 
 ### Run by Category
 ```bash
-./scripts/run_all.sh perf    # Performance only (Fig 8a, 8b, 9, 11)
-./scripts/run_all.sh power   # Power only (Fig 12)
-./scripts/run_all.sh tag     # Tag-in-DRAM only (Fig 10)
-./scripts/run_all.sh rel     # Reliability only (Table III, IV, Fig 7)
+./run_all.sh perf    # Performance only (Fig 8a, 8b, 9, 10)
+./run_all.sh power   # Power only (Fig 11)
+./run_all.sh rel     # Reliability only (Table III, IV, Fig 7)
 ```
 
 ### Run Individual Experiments
@@ -93,13 +78,10 @@ This runs all four experiment categories sequentially, then generates plots.
 bash scripts/performance/run_fig8a_perf_comparison.sh
 bash scripts/performance/run_fig8b_error_rate_sweep.sh
 bash scripts/performance/run_fig9_batch_size_sweep.sh
-bash scripts/performance/run_fig11_write_ratio_sweep.sh
+bash scripts/performance/run_fig10_write_ratio_sweep.sh
 
 # Power (shell script, uses DRAMSim3)
-bash scripts/power/run_fig12_power.sh
-
-# Tag-in-DRAM (shell script, uses Ramulator2_Cache)
-bash scripts/tag_in_dram/run_fig10_tag_in_dram.sh
+bash scripts/power/run_fig11_power.sh
 
 # Reliability (Python scripts, no simulator needed)
 python3 scripts/reliability/run_table3_coverage.py --trials 1000000
@@ -127,15 +109,14 @@ python3 plots/plot_all.py
 
 | Paper Reference | Script | Simulator | Description |
 |---|---|---|---|
+| **Table III** | `scripts/reliability/run_table3_coverage.py` | Python | Monte Carlo error coverage |
+| **Table IV** | `scripts/reliability/run_table4_transmission.py` | Python | Transmission error detection |
 | **Fig 7** | `scripts/reliability/run_fig7_lifetime.py` | Python | Lifetime DUE/SDC rates (6-year) |
 | **Fig 8(a)** | `scripts/performance/run_fig8a_perf_comparison.sh` | Ramulator2 | Normalized exec time across workloads |
 | **Fig 8(b)** | `scripts/performance/run_fig8b_error_rate_sweep.sh` | Ramulator2 | Error rate impact on performance |
 | **Fig 9** | `scripts/performance/run_fig9_batch_size_sweep.sh` | Ramulator2 | Batch size impact on G-mode |
-| **Fig 10** | `scripts/tag_in_dram/run_fig10_tag_in_dram.sh` | Ramulator2_Cache | Tag-in-DRAM performance |
-| **Fig 11** | `scripts/performance/run_fig11_write_ratio_sweep.sh` | Ramulator2 | RMW overhead vs write ratio |
-| **Fig 12** | `scripts/power/run_fig12_power.sh` | DRAMSim3 | Normalized power overhead |
-| **Table III** | `scripts/reliability/run_table3_coverage.py` | Python | Monte Carlo error coverage |
-| **Table IV** | `scripts/reliability/run_table4_transmission.py` | Python | Transmission error detection |
+| **Fig 10** | `scripts/performance/run_fig10_write_ratio_sweep.sh` | Ramulator2 | RMW overhead vs write ratio |
+| **Fig 11** | `scripts/power/run_fig11_power.sh` | DRAMSim3 | Normalized power overhead |
 
 ## GPU Workloads
 
@@ -172,7 +153,6 @@ python3 plots/plot_all.py
 Results are written to `results/` as CSV files and can be plotted with `plots/plot_all.py`.
 
 Key expected outcomes (Section VI of the paper):
-- **Reliability (Fig 7)**: G-mode achieves DUE rate ~1.6e-3 at Year 6, >100x lower than Baseline (~3e-1)
-- **Performance (Fig 8a)**: G-mode incurs <3% overhead vs Baseline across all workloads
-- **Power (Fig 12)**: G-mode power overhead is <5% compared to Baseline
-- **Tag-in-DRAM (Fig 10)**: Tag-in-DRAM reduces tag storage overhead with negligible performance impact
+- **Reliability (Tables III-IV, Fig 7)**: G-mode achieves 100% DCE for most fault scenarios; DUE rate ~1.6e-3 at Year 6, >100x lower than Baseline (~3e-1); eliminates all undetected transmission errors.
+- **Performance (Fig 8-10)**: R-mode and G-mode maintain <0.5% overhead across typical workloads; DUO up to 12%, Domain-ECC up to 25%.
+- **Power (Fig 11)**: R-mode adds <0.1% and G-mode adds ~0.2% power overhead on average.

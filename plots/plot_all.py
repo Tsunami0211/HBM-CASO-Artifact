@@ -57,14 +57,6 @@ SCHEME_COLORS = {
     "COMET": "#70AD47",
 }
 
-TAG_COLORS = {
-    "NaiveTAD": "#808080",
-    "Compound": "#4472C4",
-    "Compound+MissMap": "#ED7D31",
-    "InBand": "#70AD47",
-    "InBand+MissMap": "#FFC000",
-}
-
 
 def read_csv(filepath):
     """Read CSV file and return list of dicts."""
@@ -170,9 +162,9 @@ def plot_fig9():
             print(f"    B={bs}, er={er}: {cycles}")
 
 
-def plot_fig12():
-    """Figure 12: Power overhead."""
-    csv_path = os.path.join(RESULTS_DIR, "power", "fig12", "results.csv")
+def plot_fig11():
+    """Figure 11: Power overhead."""
+    csv_path = os.path.join(RESULTS_DIR, "power", "fig11", "results.csv")
     rows = read_csv(csv_path)
     if not rows:
         return
@@ -189,7 +181,7 @@ def plot_fig12():
     schemes = ['COMET', 'R-mode', 'Config-ECC', 'G-mode', 'Domain-ECC', 'DUO']
     workloads = [w for w in WORKLOAD_ORDER if w in data]
 
-    print("\n=== Figure 12: Normalized Power ===")
+    print("\n=== Figure 11: Normalized Power ===")
     print(f"{'Workload':<10}", end="")
     for s in schemes:
         print(f"{s:>12}", end="")
@@ -227,73 +219,8 @@ def plot_fig12():
     ax.axhline(y=1.0, color='gray', linestyle='--', linewidth=0.5)
     ax.legend(loc='upper right', ncol=3, fontsize=8)
     fig.tight_layout()
-    fig.savefig(os.path.join(PLOT_DIR, "fig12_power.pdf"), dpi=300)
-    print(f"  Saved: {PLOT_DIR}/fig12_power.pdf")
-    plt.close()
-
-
-def plot_fig10():
-    """Figure 10: Tag-in-DRAM performance."""
-    csv_path = os.path.join(RESULTS_DIR, "tag_in_dram", "fig10", "results.csv")
-    rows = read_csv(csv_path)
-    if not rows:
-        return
-
-    data = {}
-    for row in rows:
-        wl = SHORT_NAME_MAP.get(row['workload'], row.get('short_name', row['workload']))
-        scheme = row['scheme']
-        try:
-            cycles = int(row['memory_cycles'])
-        except (ValueError, TypeError):
-            continue
-        if wl not in data:
-            data[wl] = {}
-        data[wl][scheme] = cycles
-
-    tag_schemes = ['NaiveTAD', 'Compound', 'Compound+MissMap', 'InBand', 'InBand+MissMap']
-    workloads = [w for w in WORKLOAD_ORDER if w in data]
-
-    print("\n=== Figure 10: Tag-in-DRAM (Normalized to NaiveTAD) ===")
-    print(f"{'Workload':<10}", end="")
-    for s in tag_schemes:
-        print(f"{s:>18}", end="")
-    print()
-
-    for wl in workloads:
-        naive = data[wl].get('NaiveTAD', 1)
-        print(f"{wl:<10}", end="")
-        for s in tag_schemes:
-            v = data[wl].get(s, naive)
-            norm = v / naive if naive > 0 else 0
-            print(f"{norm:>18.4f}", end="")
-        print()
-
-    if not HAS_MPL:
-        return
-
-    fig, ax = plt.subplots(figsize=(10, 3.5))
-    x = np.arange(len(workloads))
-    width = 0.15
-    offsets = np.arange(len(tag_schemes)) - len(tag_schemes) / 2 + 0.5
-
-    for i, s in enumerate(tag_schemes):
-        vals = []
-        for wl in workloads:
-            naive = data[wl].get('NaiveTAD', 1)
-            v = data[wl].get(s, naive)
-            vals.append(v / naive if naive > 0 else 1)
-        ax.bar(x + offsets[i] * width, vals, width, label=s,
-               color=TAG_COLORS.get(s, '#999999'), edgecolor='black', linewidth=0.5)
-
-    ax.set_ylabel('Normalized Execution Time')
-    ax.set_xticks(x)
-    ax.set_xticklabels(workloads, rotation=45, ha='right')
-    ax.axhline(y=1.0, color='gray', linestyle='--', linewidth=0.5)
-    ax.legend(loc='upper right', ncol=3, fontsize=8)
-    fig.tight_layout()
-    fig.savefig(os.path.join(PLOT_DIR, "fig10_tag_in_dram.pdf"), dpi=300)
-    print(f"  Saved: {PLOT_DIR}/fig10_tag_in_dram.pdf")
+    fig.savefig(os.path.join(PLOT_DIR, "fig11_power.pdf"), dpi=300)
+    print(f"  Saved: {PLOT_DIR}/fig11_power.pdf")
     plt.close()
 
 
@@ -304,8 +231,7 @@ if __name__ == "__main__":
 
     plot_fig8a()
     plot_fig9()
-    plot_fig10()
-    plot_fig12()
+    plot_fig11()
 
     print("\n" + "=" * 60)
     print("  Done. Plots saved to:", PLOT_DIR)
